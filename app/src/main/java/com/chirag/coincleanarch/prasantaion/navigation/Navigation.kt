@@ -9,9 +9,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.chirag.coincleanarch.prasantaion.components.CharacterItem
+import com.chirag.coincleanarch.prasantaion.components.CharacterDetailsScreen
+import com.chirag.coincleanarch.prasantaion.components.CharacterPagingScreen
 import com.chirag.coincleanarch.prasantaion.components.CharacterScreen
-import com.chirag.coincleanarch.prasantaion.navigation.Screens.CharacterDetailsScreen
 import com.chirag.coincleanarch.prasantaion.viewmodel.CharactersViewModel
 
 @Composable
@@ -26,8 +26,22 @@ fun Navigation() {
             val charactersViewModel = hiltViewModel<CharactersViewModel>()
 
             val characterState = charactersViewModel.characterState.collectAsStateWithLifecycle().value
-            CharacterScreen(modifier = Modifier, characterState = characterState)
+            CharacterScreen(modifier = Modifier, characterState = characterState, navController = navController)
         }
+
+        composable(Screens.CharacterPagingScreen.route) {
+            CharacterPagingScreen()
+        }
+
+        composable(route = Screens.CharacterDetailScreen.route,
+            arguments =
+            listOf(navArgument("characterId") {
+                type = NavType.StringType
+            })) { backStackEntry->
+            val id = backStackEntry.arguments?.getString("characterId")
+            CharacterDetailsScreen(characterId = id.toString())
+        }
+
 
 //        composable(
 //            route = Screens.CharacterDetailsScreen.route,

@@ -1,4 +1,4 @@
-package com.chirag.coincleanarch.data.network
+package com.chirag.coincleanarch.data.remote
 
 import okhttp3.Interceptor
 import okhttp3.Response

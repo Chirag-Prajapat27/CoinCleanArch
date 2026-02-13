@@ -1,7 +1,7 @@
 package com.chirag.coincleanarch.di
 
 import com.chirag.coincleanarch.core.util.Constants.BASE_URL
-import com.chirag.coincleanarch.data.api.ApiService
+import com.chirag.coincleanarch.data.remote.ApiService
 import com.chirag.coincleanarch.data.repository.CharacterRepositoryImpl
 import com.chirag.coincleanarch.domain.repository.CharacterRepository
 import dagger.Module

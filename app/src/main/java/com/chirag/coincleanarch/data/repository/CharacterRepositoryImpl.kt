@@ -1,8 +1,13 @@
 package com.chirag.coincleanarch.data.repository
 
 import android.util.Log
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import androidx.paging.map
 import com.chirag.coincleanarch.core.common.Resource
-import com.chirag.coincleanarch.data.api.ApiService
+import com.chirag.coincleanarch.data.local.AppDatabase
+import com.chirag.coincleanarch.data.remote.ApiService
 import com.chirag.coincleanarch.data.local.CharacterDao
 import com.chirag.coincleanarch.data.mapper.toCharacterEntity
 import com.chirag.coincleanarch.data.mapper.toDomainCharacters
@@ -19,10 +24,13 @@ import javax.inject.Singleton
 @Singleton
 class CharacterRepositoryImpl @Inject constructor(
     private val characterApi: ApiService,
-    private val charactersDao: CharacterDao
+    private val charactersDao: CharacterDao,
+    private val appDatabase: AppDatabase //Pagination
 ) : CharacterRepository {
 
+
     override fun getAllCharacters(): Flow<Resource<List<Characters>>> {
+
         return charactersDao.getPosts()
             .map { entities ->
                 Log.d("DB_DEBUG", "DB size: ${entities.size}")
@@ -45,6 +53,30 @@ class CharacterRepositoryImpl @Inject constructor(
                 }
             }.flowOn(Dispatchers.IO)
     }
+
+    override fun getCharacterByPagination(): Flow<PagingData<Characters>> {
+        val paginationSourceFactory = {
+            appDatabase.characterDao().getCharactersPagingSource()
+        }
+
+        return Pager(
+            config = PagingConfig(pageSize = 20, enablePlaceholders = false),
+            pagingSourceFactory = paginationSourceFactory
+        ).flow.map { pagingData ->
+            pagingData.map {
+                it.toDomainCharacters()
+            }
+        }
+    }
+
+    override suspend fun getCharacterById(id: String): Characters {
+
+        val entity = charactersDao.getCharacterById(id)
+
+        return entity.toDomainCharacters()
+
+    }
+
 
     /*override fun getAllCharacters(): Flow<Resource<List<Characters>>> = flow{
       emit(Resource.Loading())

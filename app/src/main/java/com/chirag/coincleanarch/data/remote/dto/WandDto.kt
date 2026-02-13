@@ -1,4 +1,4 @@
-package com.chirag.coincleanarch.data.dto
+package com.chirag.coincleanarch.data.remote.dto
 
 data class WandDto(
     val core: String,

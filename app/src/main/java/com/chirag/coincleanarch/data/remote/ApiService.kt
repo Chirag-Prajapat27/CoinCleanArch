@@ -1,6 +1,6 @@
-package com.chirag.coincleanarch.data.api
+package com.chirag.coincleanarch.data.remote
 
-import com.chirag.coincleanarch.data.dto.CharactersDto
+import com.chirag.coincleanarch.data.remote.dto.CharactersDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 

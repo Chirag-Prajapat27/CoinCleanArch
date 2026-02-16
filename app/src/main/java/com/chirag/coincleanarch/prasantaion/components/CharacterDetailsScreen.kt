@@ -20,14 +20,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import coil.request.CachePolicy
 import coil.request.ImageRequest
 import com.chirag.coincleanarch.domain.model.Characters
 import com.chirag.coincleanarch.prasantaion.viewmodel.CharacterDetailViewModel
-
-import com.chirag.coincleanarch.prasantaion.viewmodel.CharactersViewModel
 
 @Composable
 fun CharacterDetailsScreen(characterId: String,

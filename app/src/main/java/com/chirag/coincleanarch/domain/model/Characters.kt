@@ -5,4 +5,5 @@ data class Characters(
     val id: String,
     val image: String,
     val name: String,
+    val house: String
 )

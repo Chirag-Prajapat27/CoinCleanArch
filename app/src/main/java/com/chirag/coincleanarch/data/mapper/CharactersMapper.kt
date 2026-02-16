@@ -5,13 +5,13 @@ import com.chirag.coincleanarch.data.local.entity.CharacterEntity
 import com.chirag.coincleanarch.domain.model.Characters
 
 fun CharactersDto.toDomainCharacters() : Characters {
-    return Characters(actor, id, image, name)
+    return Characters(actor, id, image, name, house)
 }
 
 fun CharactersDto.toCharacterEntity() : CharacterEntity {
-    return CharacterEntity(id = id, actor = actor, image = image, name = name,)
+    return CharacterEntity(id = id, actor = actor, image = image, name = name, house = house)
 }
 
 fun CharacterEntity.toDomainCharacters() : Characters {
-    return Characters(actor, id, image, name)
+    return Characters(actor, id, image, name, house)
 }

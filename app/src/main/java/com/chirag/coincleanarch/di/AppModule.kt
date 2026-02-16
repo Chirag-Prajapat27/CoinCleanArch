@@ -1,6 +1,7 @@
 package com.chirag.coincleanarch.di
 
 import com.chirag.coincleanarch.core.util.Constants.BASE_URL
+import com.chirag.coincleanarch.data.remote.ApiLoggerInterceptor
 import com.chirag.coincleanarch.data.remote.ApiService
 import com.chirag.coincleanarch.data.repository.CharacterRepositoryImpl
 import com.chirag.coincleanarch.domain.repository.CharacterRepository
@@ -18,26 +19,36 @@ import javax.inject.Singleton
 @Module
 class AppModule {
 
-    @Provides
+/*    @Provides
     @Singleton
-    fun provideRetrofitInstance() : Retrofit {
-
-        // 1️⃣ Create logging interceptor
-        val logging = HttpLoggingInterceptor { message ->
-            println("API_LOG: $message") // prints to Logcat
-        }.apply {
-            level = HttpLoggingInterceptor.Level.BODY // log headers + body
+    fun provideLoggingInterceptor() : HttpLoggingInterceptor {
+        return HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
         }
 
-        // 2️⃣ Build OkHttp client
-        val client = OkHttpClient.Builder()
-            .addInterceptor(logging)
-            .build()
+//        return HttpLoggingInterceptor().apply {
+//            level = if (BuildConfig.DEBUG) {
+//                HttpLoggingInterceptor.Level.BODY
+//            } else {
+//                HttpLoggingInterceptor.Level.NONE
+//            }
+//        }
+    }*/
 
+    @Provides
+    @Singleton
+        fun provideOkHttpClient(apiLoggerInterceptor: ApiLoggerInterceptor) : OkHttpClient {
+            return OkHttpClient.Builder()
+                .addInterceptor(apiLoggerInterceptor)
+                .build()
+        }
 
+    @Provides
+    @Singleton
+    fun provideRetrofitInstance(okHttpClient: OkHttpClient) : Retrofit {
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
-            .client(client)
+            .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }

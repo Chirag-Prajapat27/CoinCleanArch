@@ -10,4 +10,5 @@ data class CharacterEntity(
     val actor: String,
     val image: String,
     val name: String,
+    val house: String,
 )
